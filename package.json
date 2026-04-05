@@ -1,0 +1,51 @@
+{
+  "name": "@ductape/vue",
+  "version": "0.0.1",
+  "description": "Vue composables for Ductape",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --external vue",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --external vue --watch",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "vue": ">=3.0.0"
+  },
+  "dependencies": {
+    "@ductape/client": "file:../client"
+  },
+  "devDependencies": {
+    "vue": "^3.4.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "ductape",
+    "vue",
+    "composables",
+    "realtime",
+    "database",
+    "frontend"
+  ],
+  "author": "Ductape",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ductape-io/ductape.git",
+    "directory": "client-vue"
+  }
+}
